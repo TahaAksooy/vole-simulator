@@ -26,7 +26,21 @@ BIL101 Bilgisayar Mühendisliğine Giriş dönem projesi: Brookshear Ek C makine
 
 ## Arayüz kararları
 
-Doldurulacak: bellek okuma/yazma fonksiyonlarının adları, değişen hücrelerin takibi, float8 toplama fonksiyonu ve FLOAT OVERFLOW'un nasıl bildirileceği.
+Doldurulacak: bellek okuma/yazma fonksiyonlarının adları, değişen hücrelerin takibi.
+
+### float8.py (Rol C)
+
+- `float8.add(a, b) -> int`: iki baytı 8 bitlik kayan nokta olarak toplar, sonuç baytını döndürür (6 işlem kodu). Normalleştirir ve keser, yuvarlamaz; üs -4'ün altına düşerse `0x00` döner.
+- Üs 3'ü aşarsa `float8.FloatOverflowError` fırlatır. `cpu.py` bunu yakalayıp `FLOAT OVERFLOW` ile durur:
+
+  ```python
+  try:
+      reg[r] = float8.add(reg[s], reg[t])
+  except float8.FloatOverflowError:
+      ...  # FLOAT OVERFLOW at PC=XY ile dur
+  ```
+- `float8.to_float(byte) -> float`: yalnızca `F R03` (X=3) çıktısında değeri yazdırmak için.
+- `float8.decode(byte)` / `float8.encode(sign, exp, mant)` / `float8.to_bits(byte)`: alanları ayırma, paketleme ve izleme için `0 110 1010` biçimi.
 
 ## Çalışma kuralları
 
