@@ -18,11 +18,11 @@ BIL101 Bilgisayar Mühendisliğine Giriş dönem projesi: Brookshear Ek C makine
 
 ## Ekip
 
-| Rol | Üye (GitHub) |
-|---|---|
-| A · Bellek ve yükleyici | doldurulacak |
-| B · CPU çekirdeği | TahaAksooy |
-| C · Kayan nokta ve test | doldurulacak |
+| Rol | Üye | GitHub |
+|---|---|---|
+| A · Bellek ve yükleyici | Berke Çoban | berkee0 |
+| B · CPU çekirdeği | Taha Aksoy | TahaAksooy |
+| C · Kayan nokta ve test | Efe Can Ertürk | efecnnrt |
 
 ## Arayüz kararları
 
