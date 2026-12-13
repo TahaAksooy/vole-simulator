@@ -26,7 +26,25 @@ BIL101 Bilgisayar Mühendisliğine Giriş dönem projesi: Brookshear Ek C makine
 
 ## Arayüz kararları
 
-Doldurulacak: bellek okuma/yazma fonksiyonlarının adları, değişen hücrelerin takibi.
+### memory.py (Rol A)
+
+- `memory.load_file(path) -> Memory`: dosyayı okur, belleğe yerleştirir. Hatalı satır varsa **tümünü** içeren `memory.LoadError` fırlatır (`e.errors = [(satır_no, mesaj), ...]`); program çalıştırılmaz. Dosya yoksa ya da metin değilse de çökmez.
+- `Memory`: `mem[adres]` okur, `mem[adres] = deger` yazar (adres ve değer 8 bite kırpılır). `mem.changed()` yüklemeden sonra değeri değişen hücreleri `[(adres, değer), ...]` olarak verir (FINAL STATE için).
+- `memory.execute_a(op, a, c, xy, mem, reg, output) -> str | None`: 1, 2, 3, D, E, F komutlarını yürütür, izleme metnini döndürür (`R1=05`, `[80]=0C`, `output 12`). `None` dönerse komut geçersizdir (örn. `F R04`) ve CPU `INVALID INSTRUCTION` ile durur. `memory.ROLE_A_OPCODES` bu işlem kodlarının kümesidir. `cpu.py`'de bağlantı:
+
+  ```python
+  if op in memory.ROLE_A_OPCODES:
+      change = memory.execute_a(op, a, c, xy, self.mem, reg, self.output)
+      if change is None:
+          self.stop("INVALID INSTRUCTION", addr)
+          return ""
+      return change
+  ```
+- `F` biçimleri: X=0 `0C`, X=1 `-12`, X=2 `A` (görünmeyen karakter `\x0A`), X=3 `2.5` (`float8.to_float` ile).
+
+### vole.py (Rol A)
+
+- `CPU(mem, start=XY)` oluşturur, `run()` çağırır; sonra `cpu.output`, `cpu.trace`, `cpu.reg`, `cpu.stop_message()` kullanılır.
 
 ### float8.py (Rol C)
 
