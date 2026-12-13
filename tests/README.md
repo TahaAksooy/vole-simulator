@@ -30,6 +30,8 @@ python tests/run_tests.py
 | `sample2_output.txt` | Ders (video) | Kayan nokta ve F'nin dört modu; videodan birebir |
 | `sample3_errors.txt` | Ders (video) | Hatalı dosya, satır numaralı hata mesajları; videodan birebir |
 | `float_basic.txt` | Efe (C) | Kayan nokta toplama, kesme (2½ + ⅛ = 2½), işaretler, F R03 |
+| `berke_dolayli_kopyalama.txt` | Berke (A) | D/E ile dolaylı kopyalama döngüsü, ASCII çıktı, değişen hücreler |
+| `berke_cikti_modlari.txt` | Berke (A) | F'nin dört biçimi, negatif kayan nokta, 3 ile kendini değiştiren kod (HALT'a dönüşen komut) |
 | `float_edges.txt` | Efe (C) | Alttan taşma, eksi sıfır, normalleştirilmemiş girdi, FLOAT OVERFLOW |
 
 Çıktı biçimi için ana README'deki "Çıktı biçimi" bölümüne bakın.

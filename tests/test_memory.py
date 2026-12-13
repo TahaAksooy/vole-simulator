@@ -60,7 +60,7 @@ check("E: dolaylı STORE", execute_a(0xE, 1, 0x4, 0, mem, reg) == "[FF]=99" and 
 
 reg[5] = 0x80
 for mode, text in [(0, "80"), (1, "-128"), (2, "\\x80"), (3, "0.0")]:
-    check(f"F R50{mode} -> {text}", execute_a(0xF, 5, mode, 0, mem, reg, out) == f"output {text}")
+    check(f"F R50{mode} -> {text}", execute_a(0xF, 5, mode, 0, mem, reg, out) == f"output: {text}")
 check("F çıktıları sırayla toplanır", out == ["80", "-128", "\\x80", "0.0"])
 check("F R04 geçersiz", execute_a(0xF, 0, 4, 0, mem, reg, out) is None)
 check("80 = -0 -> 0.0 yazılır", memory.output_text(0x80, 3) == "0.0")
