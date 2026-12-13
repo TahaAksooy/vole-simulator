@@ -8,18 +8,89 @@ Bu modülün sorumlulukları:
   * izleme (trace) satırları
   * 4, 5, 7, 8, 9, A, B, C işlem kodları, geçersiz işlem kodu (0), adım sınırı
 
-Bellek: 256 hücreli, indekslenebilir bir nesne; mem[adres] okur,
-mem[adres] = deger yazar (README > Arayüz kararları).
+Diğer modüllerle bağlantı (README > Arayüz kararları):
+  * memory.execute_a : 1, 2, 3, D, E, F komutları (Rol A)
+  * float8.add       : 6 komutu; üs 3'ü aşarsa FloatOverflowError (Rol C)
 """
+
+import float8
+import memory
 
 STEP_LIMIT = 1000
 
+
+# ---------------------------------------------------------------------------
+# Yardımcı fonksiyonlar
+# ---------------------------------------------------------------------------
 
 def split_ir(ir):
     """16 bitlik komutu 4 onaltılık basamağa ayırır: (işlem kodu, a, b, c).
     Örnek: 0x5201 -> (5, 2, 0, 1)"""
     return (ir >> 12) & 0xF, (ir >> 8) & 0xF, (ir >> 4) & 0xF, ir & 0xF
 
+
+def to_signed(value):
+    """8 bitlik baytı ikiye tümleyen işaretli tam sayıya çevirir.
+    Örnek: 0x7F -> 127, 0x80 -> -128, 0xFF -> -1"""
+    return value - 256 if value >= 128 else value
+
+
+# ---------------------------------------------------------------------------
+# Ters çevirici (disassembler) — yazımlar README > Çıktı biçimi'nden
+# ---------------------------------------------------------------------------
+
+OUT_MODES = {0: "hex", 1: "signed", 2: "char", 3: "float"}
+
+
+def disassemble(ir):
+    """Komutu okunabilir metne çevirir. Örnek: 0x5201 -> 'ADD R2 <- R0 + R1'"""
+    op, a, b, c = split_ir(ir)
+    xy = ir & 0xFF
+
+    if op == 0x1:
+        return f"LOAD R{a:X} <- [{xy:02X}]"
+    if op == 0x2:
+        return f"LOAD R{a:X} <- {xy:02X}"
+    if op == 0x3:
+        return f"STORE [{xy:02X}] <- R{a:X}"
+    if op == 0x4:                       # 4 0RS : R'yi S'ye kopyala
+        return f"MOVE R{c:X} <- R{b:X}"
+    if op == 0x5:
+        return f"ADD R{a:X} <- R{b:X} + R{c:X}"
+    if op == 0x6:
+        return f"ADDF R{a:X} <- R{b:X} + R{c:X}"
+    if op == 0x7:
+        return f"OR R{a:X} <- R{b:X} | R{c:X}"
+    if op == 0x8:
+        return f"AND R{a:X} <- R{b:X} & R{c:X}"
+    if op == 0x9:
+        return f"XOR R{a:X} <- R{b:X} ^ R{c:X}"
+    if op == 0xA:                       # A R0X
+        return f"ROR R{a:X}, {c:X}"
+    if op == 0xB:
+        if a == 0:
+            return f"JUMP {xy:02X}"
+        return f"JUMP {xy:02X} if R{a:X}=R0"
+    if op == 0xC:
+        return "HALT"
+    if op == 0xD:                       # D R0S
+        return f"LOAD R{a:X} <- [R{c:X}]"
+    if op == 0xE:                       # E R0S
+        return f"STORE [R{c:X}] <- R{a:X}"
+    if op == 0xF and c in OUT_MODES:    # F R0X
+        return f"OUT R{a:X} as {OUT_MODES[c]}"
+    return "INVALID"
+
+
+def trace_line(step, pc, ir, effect):
+    """Videodaki biçim: '     3 04 5201  ADD R2 <- R0 + R1      R2=0C'"""
+    line = f"{step:6d} {pc:02X} {ir:04X}  {disassemble(ir):<23}{effect}"
+    return line.rstrip()                # etkisi olmayan satırın sonunda boşluk kalmaz
+
+
+# ---------------------------------------------------------------------------
+# CPU
+# ---------------------------------------------------------------------------
 
 class CPU:
     def __init__(self, memory, start=0x00, step_limit=STEP_LIMIT):
@@ -35,6 +106,7 @@ class CPU:
         self.stop_reason = None     # "HALT", "STEP LIMIT REACHED", ...
         self.stop_pc = None         # durmanın gerçekleştiği adres
 
+        self.output = []            # F komutunun ürettiği satırlar
         self.trace = []             # her adım için bir izleme satırı
 
     # ----- durma -------------------------------------------------------------
@@ -75,10 +147,8 @@ class CPU:
 
         addr = self.fetch()
         self.step_count += 1
-        change = self.execute(addr)          # (c) IR'deki komutu çalıştır
-
-        line = f"{self.step_count:4d}  PC={addr:02X}  IR={self.ir:04X}  {change}"
-        self.trace.append(line.rstrip())
+        effect = self.execute(addr)          # (c) IR'deki komutu çalıştır
+        self.trace.append(trace_line(self.step_count, addr, self.ir, effect))
 
     # ----- çöz ve yürüt ------------------------------------------------------
 
@@ -86,9 +156,53 @@ class CPU:
         """IR'deki komutu çalıştırır. Neyin değiştiğini anlatan metni döndürür."""
         op, a, b, c = split_ir(self.ir)
         xy = self.ir & 0xFF
+        reg = self.reg
+
+        # Rol A: 1, 2, 3, D, E, F -> memory.py
+        if op in memory.ROLE_A_OPCODES:
+            effect = memory.execute_a(op, a, c, xy, self.mem, reg, self.output)
+            if effect is None:                          # örn. F R04
+                self.stop("INVALID INSTRUCTION", addr)
+                return ""
+            return effect
+
+        if op == 0x4:                                   # MOVE 0RS: R -> S
+            reg[c] = reg[b]
+            return f"R{c:X}={reg[c]:02X}"
+
+        if op == 0x5:                                   # ADD ikiye tümleyen
+            total = to_signed(reg[b]) + to_signed(reg[c])
+            reg[a] = total & 0xFF                       # yalnızca düşük 8 bit
+            if total > 127 or total < -128:             # taşma: bildir, durma
+                return f"R{a:X}={reg[a]:02X} OVERFLOW"
+            return f"R{a:X}={reg[a]:02X}"
+
+        if op == 0x6:                                   # ADD kayan nokta (Rol C)
+            try:
+                reg[a] = float8.add(reg[b], reg[c])
+            except float8.FloatOverflowError:
+                self.stop("FLOAT OVERFLOW", addr)
+                return ""
+            return f"R{a:X}={reg[a]:02X}"
+
+        if op == 0x7:                                   # OR
+            reg[a] = reg[b] | reg[c]
+            return f"R{a:X}={reg[a]:02X}"
+        if op == 0x8:                                   # AND
+            reg[a] = reg[b] & reg[c]
+            return f"R{a:X}={reg[a]:02X}"
+        if op == 0x9:                                   # XOR
+            reg[a] = reg[b] ^ reg[c]
+            return f"R{a:X}={reg[a]:02X}"
+
+        if op == 0xA:                                   # ROTATE R0X sağa
+            n = c % 8                                   # 8 kez döndürme = başa dönüş
+            v = reg[a]
+            reg[a] = ((v >> n) | (v << (8 - n))) & 0xFF
+            return f"R{a:X}={reg[a]:02X}"
 
         if op == 0xB:                                   # JUMP RXY
-            if self.reg[a] == self.reg[0]:              # B0XY her zaman atlar
+            if reg[a] == reg[0]:                        # B0XY her zaman atlar
                 self.pc = xy
                 return f"PC={xy:02X}"
             return "no jump"
@@ -97,7 +211,6 @@ class CPU:
             self.stop("HALT", addr)
             return ""
 
-        # TODO (14 Aralık): 4, 5, 7, 8, 9, A işlem kodları
-        # TODO: Rol A'nın 1, 2, 3, D, E, F ve Rol C'nin 6 işlem kodu bağlanacak
+        # op == 0: geçersiz komut
         self.stop("INVALID INSTRUCTION", addr)
         return ""
