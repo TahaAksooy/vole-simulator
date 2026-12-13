@@ -1,0 +1,25 @@
+; float_basic.txt — Rol C (Efe): kayan nokta toplama, kesme, işaretler
+; 6 işlem kodu + F R03 (kayan nokta yazdırma) + F R00 (onaltılık)
+;
+; Beklenen sonuç (elle / float8 ile hesaplandı):
+;   R1=6A (2.5)   R2=28 (0.125)   R3=6A  <- 2.625 kesilir -> 2.5 (kitap örneği)
+;   R4=48 (0.5)   R5=58 (1.0)
+;   R6=EA (-2.5)  R7=00 (2.5 + -2.5 = 0)
+;   R8=E9         <- 0.125 + -2.5 = -2.375 kesilir -> -2.25
+;   [80]=6A  [81]=E9
+;   OUTPUT: R3 = 2.5, R8 = -2.25, R5 = 58
+;   HALT at PC=1A
+00: 216A ; R1 <- 6A (2.5)
+02: 2228 ; R2 <- 28 (0.125)
+04: 6312 ; R3 <- R1 + R2 (float) = 6A
+06: 2448 ; R4 <- 48 (0.5)
+08: 6544 ; R5 <- R4 + R4 (float) = 58 (1.0)
+0A: 26EA ; R6 <- EA (-2.5)
+0C: 6716 ; R7 <- R1 + R6 (float) = 00
+0E: 6826 ; R8 <- R2 + R6 (float) = E9 (-2.25)
+10: 3380 ; [80] <- R3
+12: 3881 ; [81] <- R8
+14: F303 ; R3'u kayan nokta olarak yazdır -> 2.5
+16: F803 ; R8'i kayan nokta olarak yazdır -> -2.25
+18: F500 ; R5'i onaltılık yazdır -> 58
+1A: C000 ; HALT

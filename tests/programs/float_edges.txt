@@ -1,0 +1,27 @@
+; float_edges.txt — Rol C (Efe): kayan nokta kenar durumları
+; alttan taşma (0), eksi sıfır, normalleştirilmemiş girdi, sınırda toplama,
+; üstten taşma (FLOAT OVERFLOW ile durma)
+;
+; Beklenen sonuç (elle / float8 ile hesaplandı):
+;   R1=08 (1/32)  R2=89 (-9/256)  R3=00  <- -1/256, üs < -4 -> 0
+;   R4=18         <- 1/32 + 1/32 = 1/16
+;   R5=80 (-0)    R6=00  <- -0 + -0, sıfır her zaman 00000000
+;   R7=01 (normalleştirilmemiş, 1/256)   R9=09  <- 1/32 + 1/256 = 9/256
+;   RA=7F (7.5)   RB=40 (0)   RC=7F  <- 7.5 + 0 taşmaz
+;   RD=00         <- 16'daki toplama taşar, RD'ye yazılmaz
+;   OUTPUT: yok (18'deki F komutu çalışmamalı)
+;   FLOAT OVERFLOW at PC=16
+00: 2108 ; R1 <- 08 (1/32, en küçük normal değer)
+02: 2289 ; R2 <- 89 (-9/256)
+04: 6312 ; R3 <- R1 + R2 = 00 (alttan taşma)
+06: 6411 ; R4 <- R1 + R1 = 18 (1/16)
+08: 2580 ; R5 <- 80 (eksi sıfır)
+0A: 6655 ; R6 <- R5 + R5 = 00
+0C: 2701 ; R7 <- 01 (normalleştirilmemiş)
+0E: 6917 ; R9 <- R1 + R7 = 09
+10: 2A7F ; RA <- 7F (7.5, en büyük değer)
+12: 2B40 ; RB <- 40 (sıfır: üs 0, mantis 0)
+14: 6CAB ; RC <- RA + RB = 7F (taşma yok)
+16: 6DAA ; RD <- RA + RA = 15 -> FLOAT OVERFLOW, program durur
+18: F403 ; çalışmamalı
+1A: C000 ; HALT (ulaşılmamalı)
