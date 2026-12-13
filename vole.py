@@ -21,6 +21,32 @@ from cpu import CPU
 USAGE = "usage: python vole.py program.txt [--trace] [--start XY]"
 
 
+class VoleCPU(CPU):
+    """cpu.py'deki CPU'yu Rol A işlem kodlarına bağlar.
+
+    1, 2, 3, D, E, F komutları memory.execute_a'da yürütülür; diğer bütün
+    işlem kodları (4, 5, 6, 7, 8, 9, A, B, C, 0) cpu.py'ye bırakılır.
+    Böylece cpu.py'ye dokunmadan iki modül birlikte çalışır."""
+
+    def __init__(self, mem, start=0x00, **kwargs):
+        super().__init__(mem, start=start, **kwargs)
+        if not hasattr(self, "output"):
+            self.output = []                    # F komutunun ürettiği satırlar
+
+    def execute(self, addr):
+        op = (self.ir >> 12) & 0xF
+        if op in memory.ROLE_A_OPCODES:
+            a = (self.ir >> 8) & 0xF
+            c = self.ir & 0xF
+            xy = self.ir & 0xFF
+            change = memory.execute_a(op, a, c, xy, self.mem, self.reg, self.output)
+            if change is None:                  # örn. F R04
+                self.stop("INVALID INSTRUCTION", addr)
+                return ""
+            return change
+        return super().execute(addr)
+
+
 class UsageError(Exception):
     pass
 
@@ -93,11 +119,11 @@ def run(argv):
         print("Program not run.")
         return 1
 
-    cpu = CPU(mem, start=start)
+    cpu = VoleCPU(mem, start=start)
     cpu.run()
 
     print("OUTPUT:")
-    for line in getattr(cpu, "output", []):
+    for line in cpu.output:
         print(line)
 
     if trace:
