@@ -1,0 +1,17 @@
+; Berke — test 2: F komutunun dört biçimi ve kendini değiştiren kod
+; 3 komutu bir komutun ilk baytına C0 yazar; o komut HALT'a dönüşür.
+00: 20FF ; R0 <- FF
+02: F000 ; onaltılık:      FF
+04: F001 ; işaretli onluk: -1
+06: 2141 ; R1 <- 41
+08: F102 ; ASCII:          A
+0A: 226A ; R2 <- 6A        0 110 1010 = 2.5
+0C: F203 ; kayan nokta:    2.5
+0E: 25EA ; R5 <- EA        1 110 1010 = -2.5
+10: F503 ; kayan nokta:    -2.5
+12: 23C0 ; R3 <- C0
+14: 331A ; [1A] <- C0      1A'daki komut artık C0xx = HALT
+16: 141A ; R4 <- [1A]      değişen baytı geri oku
+18: F400 ; onaltılık:      C0
+1A: F201 ; buraya hiç gelinmez: HALT olarak çalışır
+1C: F203
