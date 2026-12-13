@@ -4,10 +4,17 @@ vole.py — Vole makinesi simülatörünün komut satırı (Rol A · Berke Çoba
 Kullanım:
     python vole.py program.txt [--trace] [--start XY]
 
-Çıktı sırası:
-    1. OUTPUT       F komutlarının ürettiği satırlar
-    2. TRACE        yalnızca --trace ile; her adım için bir satır
-    3. FINAL STATE  neden/nerede durdu, 16 yazmaç, değişen bellek hücreleri
+Çıktı sırası (biçim beklenen çıktı videosundan birebir, README > Çıktı biçimi):
+    OUTPUT:
+      12
+    TRACE:                                  (yalnızca --trace ile)
+      STEP PC IR    INSTRUCTION            EFFECT
+         1 00 2005  LOAD R0 <- 05          R0=05
+    FINAL STATE:
+      HALT at PC=0A after 6 steps
+      R0=05 R1=07 ... R7=00
+      R8=00 ... RF=00
+      Changed memory: [80]=0C
 
 Program hiçbir girdide çökmemelidir: hatalı dosya, hatalı seçenek ve
 beklenmeyen bir hata kullanıcıya mesaj olarak yazdırılır.
@@ -15,6 +22,7 @@ beklenmeyen bir hata kullanıcıya mesaj olarak yazdırılır.
 
 import sys
 
+import float8
 import memory
 from cpu import CPU
 
@@ -44,7 +52,11 @@ class VoleCPU(CPU):
                 self.stop("INVALID INSTRUCTION", addr)
                 return ""
             return change
-        return super().execute(addr)
+        try:
+            return super().execute(addr)
+        except float8.FloatOverflowError:       # 6 komutunda üs 3'ü aştı
+            self.stop("FLOAT OVERFLOW", addr)
+            return ""
 
 
 class UsageError(Exception):
@@ -87,18 +99,22 @@ def parse_start(text):
     return int(text, 16)
 
 
+TRACE_HEADER = "  STEP PC IR    INSTRUCTION            EFFECT"
+
+
 def final_state_lines(cpu, mem):
-    """FINAL STATE bölümü: durma nedeni, 16 yazmaç, değişen hücreler."""
-    lines = [cpu.stop_message()]
+    """FINAL STATE bölümü: durma nedeni ve adım sayısı, 8'erli iki satır
+    yazmaç, değişen hücreler (artan adres sırasıyla)."""
+    lines = [f"  {cpu.stop_message()} after {cpu.step_count} steps"]
     regs = [f"R{i:X}={cpu.reg[i]:02X}" for i in range(16)]
-    lines.append("Registers: " + " ".join(regs[:8]))
-    lines.append("           " + " ".join(regs[8:]))
+    lines.append("  " + " ".join(regs[:8]))
+    lines.append("  " + " ".join(regs[8:]))
     changed = mem.changed()
     if changed:
-        lines.append("Memory changed: " +
-                     " ".join(f"[{addr:02X}]={value:02X}" for addr, value in changed))
+        cells = " ".join(f"[{addr:02X}]={value:02X}" for addr, value in changed)
     else:
-        lines.append("Memory changed: none")
+        cells = "none"
+    lines.append(f"  Changed memory: {cells}")
     return lines
 
 
@@ -116,7 +132,6 @@ def run(argv):
     except memory.LoadError as e:
         for line in memory.format_errors(e.errors):
             print(line)
-        print("Program not run.")
         return 1
 
     cpu = VoleCPU(mem, start=start)
@@ -124,15 +139,14 @@ def run(argv):
 
     print("OUTPUT:")
     for line in cpu.output:
-        print(line)
+        print(f"  {line}")
 
     if trace:
-        print()
         print("TRACE:")
+        print(TRACE_HEADER)
         for line in cpu.trace:
             print(line)
 
-    print()
     print("FINAL STATE:")
     for line in final_state_lines(cpu, mem):
         print(line)
