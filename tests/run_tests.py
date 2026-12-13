@@ -1,27 +1,13 @@
-"""
-run_tests.py — ekibin otomatik test çalıştırıcısı (Rol C · Efe Can Ertürk)
-Çalıştırma (depo kök klasöründen):  python tests/run_tests.py
-
-İki tür test çalıştırır:
-
-1. Birim testleri: tests/test_*.py
-   Her dosya ayrı bir Python süreci olarak çalışır; çıkış kodu 0 ise GEÇTİ.
-
-2. Program testleri: tests/programs/<ad>.txt
-   Program  python vole.py tests/programs/<ad>.txt [ek argümanlar]  ile
-   çalıştırılır ve ekran çıktısı tests/expected/ altındaki dosyayla
-   satır satır karşılaştırılır:
-       tests/expected/<ad>.out        -> normal çalıştırma
-       tests/expected/<ad>.trace.out  -> --trace ile çalıştırma
-   Programın ilk satırlarında  "; args: --start 40"  gibi bir satır varsa
-   bu argümanlar komut satırına eklenir.
-
-Sonuçlar:
-   GEÇTİ    çıktı beklenenle aynı
-   KALDI    çıktı farklı (ilk farklı satırlar gösterilir)
-   ÇÖKTÜ    Python hatası (Traceback) veya 10 saniyelik zaman aşımı
-   ATLANDI  vole.py henüz yok ya da beklenen çıktı dosyası yok
-"""
+# run_tests.py - butun testleri calistirir (Efe)
+# calistirmak icin: python tests/run_tests.py
+#
+# 1) tests/test_*.py dosyalarini calistirir, cikis kodu 0 ise gecti
+# 2) tests/programs/X.txt icin "python vole.py X.txt" calistirir ve
+#    ciktiyi tests/expected/X.out ile karsilastirir
+#    (X.trace.out varsa ayrica --trace ile de dener)
+#    programin basinda "; args: --start 40" gibi satir varsa onu da ekler
+#
+# sonuc: GEÇTİ / KALDI / ÇÖKTÜ / ATLANDI
 import difflib
 import os
 import subprocess
@@ -38,8 +24,7 @@ results = []  # (durum, ad, ayrıntı)
 
 
 def run_python(args):
-    """Python'u verilen argümanlarla çalıştırır: (çıkış kodu, stdout, stderr).
-    Zaman aşımında None döner."""
+    # (kod, stdout, stderr) dondurur, zaman asiminda None
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
     try:
         p = subprocess.run([sys.executable] + args, cwd=ROOT, env=env,
@@ -51,7 +36,7 @@ def run_python(args):
 
 
 def normalize(text):
-    """Satır sonu farklarını (Windows \\r\\n) ve satır sonundaki boşlukları yok say."""
+    # windows \r\n ve satir sonu bosluklari sorun cikarmasin
     lines = [line.rstrip() for line in text.replace("\r\n", "\n").split("\n")]
     while lines and lines[-1] == "":
         lines.pop()
@@ -59,7 +44,7 @@ def normalize(text):
 
 
 def program_args(path):
-    """Programın başındaki '; args: ...' satırından ek argümanları okur."""
+    # programin basindaki "; args: ..." satirini okur
     with open(path, encoding="utf-8") as f:
         for line in f:
             line = line.strip()

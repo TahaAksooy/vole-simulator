@@ -1,9 +1,6 @@
-"""
-test_float8.py — float8.py için birim testleri (Rol C · Efe Can Ertürk)
-Çalıştırma (depo kök klasöründen):  python tests/test_float8.py
-
-vole.py ve memory.py olmadan çalışır; sadece float8 modülünü dener.
-"""
+# test_float8.py - float8 testleri (Efe)
+# calistirmak icin: python tests/test_float8.py
+# vole.py'ye gerek yok, sadece float8'i deniyor
 import os
 import sys
 from fractions import Fraction
@@ -32,7 +29,7 @@ def overflows(a, b):
         return True
 
 
-# --- 1. Çözme / kodlama ---------------------------------------------------
+# --- 1. Çözme / kodlama
 
 check("decode(6A) = (0, 2, 10)  -> 2.5", decode(0x6A) == (0, 2, 10))
 check("decode(EA) = (1, 2, 10)  -> -2.5", decode(0xEA) == (1, 2, 10))
@@ -41,7 +38,7 @@ check("encode(0, 2, 10) = 6A", encode(0, 2, 10) == 0x6A)
 check("256 baytın hepsi: encode(decode(b)) == b",
       all(encode(*decode(b)) == b for b in range(256)))
 
-# --- 2. Değer (yalnızca F R03 yazdırma için) ------------------------------
+# --- 2. Değer (yalnızca F R03 yazdırma için)
 
 check("to_float(6A) = 2.5", to_float(0x6A) == 2.5)
 check("to_float(28) = 0.125", to_float(0x28) == 0.125)
@@ -49,32 +46,32 @@ check("to_float(EA) = -2.5", to_float(0xEA) == -2.5)
 check("to_float(7F) = 7.5 (en büyük)", to_float(0x7F) == 7.5)
 check("to_float(00) = 0", to_float(0x00) == 0)
 
-# --- 3. Toplama: normal durumlar -------------------------------------------
+# --- 3. Toplama: normal durumlar
 
 check("0.5 + 0.5 = 1.0  (48 + 48 = 58)", add(0x48, 0x48) == 0x58)
 check("1.0 + 0.5 = 1.5  (58 + 48 = 5C)", add(0x58, 0x48) == 0x5C)
 check("2.5 + 0 = 2.5    (6A + 00 = 6A)", add(0x6A, 0x00) == 0x6A)
 
-# --- 4. Kesme (yuvarlama YOK) ----------------------------------------------
+# --- 4. Kesme (yuvarlama YOK)
 
 check("Kitap örneği: 2½ + ⅛ = 2½  (6A + 28 = 6A)", add(0x6A, 0x28) == 0x6A)
 check("⅛ + -2½ = -2.375 -> kesilir -2.25  (28 + EA = E9)",
       add(0x28, 0xEA) == 0xE9)
 check("7.5 + 0.25 = 7.75 -> kesilir 7.5 (7F + 38 = 7F)", add(0x7F, 0x38) == 0x7F)
 
-# --- 5. İşaretler ve sıfır --------------------------------------------------
+# --- 5. İşaretler ve sıfır
 
 check("2.5 + -2.5 = 0  (6A + EA = 00)", add(0x6A, 0xEA) == 0x00)
 check("-0 + -0 = 00 (sonuç her zaman 00000000)", add(0x80, 0x80) == 0x00)
 check("-1.0 + -0.5 = -1.5  (D8 + C8 = DC)", add(0xD8, 0xC8) == 0xDC)
 
-# --- 6. Alttan taşma (üs < -4 -> 0) -----------------------------------------
+# --- 6. Alttan taşma (üs < -4 -> 0)
 
 check("1/32 + -9/256 = -1/256 -> 00  (08 + 89)", add(0x08, 0x89) == 0x00)
 check("1/32 + 1/32 = 1/16  (08 + 08 = 18)", add(0x08, 0x08) == 0x18)
 check("Normalleştirilmemiş girdi: 08 + 01 = 09", add(0x08, 0x01) == 0x09)
 
-# --- 7. Üstten taşma (üs > 3 -> FLOAT OVERFLOW) -----------------------------
+# --- 7. Üstten taşma (üs > 3 -> FLOAT OVERFLOW)
 
 check("7.5 + 7.5 -> FLOAT OVERFLOW", overflows(0x7F, 0x7F))
 check("4.0 + 4.0 -> FLOAT OVERFLOW", overflows(0x78, 0x78))
@@ -83,10 +80,9 @@ check("7.5 + 0.5 = 8 -> FLOAT OVERFLOW", overflows(0x7F, 0x48))
 check("7.5 + 0 taşmaz (sınır)", not overflows(0x7F, 0x00))
 check("7.5 + -7.5 taşmaz", not overflows(0x7F, 0xFF))
 
-# --- 8. Tüm 65.536 çift: bağımsız bir yöntemle karşılaştırma ---------------
-# Referans: Python'un kesirli sayılarıyla (Fraction) tam toplam, sonra
-# kitaptaki kurala göre normalleştir ve kes. float8.add() ise sadece tam sayı
-# ve bit işlemleri kullanır; iki yöntem her çift için aynı sonucu vermeli.
+# --- 8. Butun 256x256 cifti dene
+# Fraction ile tam toplami bulup kitaptaki gibi kesiyorum, sonra add() ile
+# karsilastiriyorum. Ikisi farkli yoldan hesapliyor, ayni cikmasi lazim.
 
 def value(b):
     s, e, m = decode(b)
