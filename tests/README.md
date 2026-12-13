@@ -26,7 +26,10 @@ python tests/run_tests.py
 
 | Program | Sahibi | Konu |
 |---|---|---|
+| `sample1_add.txt` | Ders (video) | Toplama ve `--trace`; `.trace.out` videodan birebir |
+| `sample2_output.txt` | Ders (video) | Kayan nokta ve F'nin dört modu; videodan birebir |
+| `sample3_errors.txt` | Ders (video) | Hatalı dosya, satır numaralı hata mesajları; videodan birebir |
 | `float_basic.txt` | Efe (C) | Kayan nokta toplama, kesme (2½ + ⅛ = 2½), işaretler, F R03 |
 | `float_edges.txt` | Efe (C) | Alttan taşma, eksi sıfır, normalleştirilmemiş girdi, FLOAT OVERFLOW |
 
-Not: `tests/expected/` dosyaları `vole.py` çıktı biçimi (videodaki biçim) kesinleşince eklenecek.
+Çıktı biçimi için ana README'deki "Çıktı biçimi" bölümüne bakın.
