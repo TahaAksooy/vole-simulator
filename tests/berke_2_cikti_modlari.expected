@@ -1,0 +1,13 @@
+OUTPUT:
+FF
+-1
+A
+2.5
+-2.5
+C0
+
+FINAL STATE:
+HALT at PC=1A
+Registers: R0=FF R1=41 R2=6A R3=C0 R4=C0 R5=EA R6=00 R7=00
+           R8=00 R9=00 RA=00 RB=00 RC=00 RD=00 RE=00 RF=00
+Memory changed: [1A]=C0

@@ -1,0 +1,12 @@
+OUTPUT:
+H
+I
+!
+A3
+73
+
+FINAL STATE:
+HALT at PC=1C
+Registers: R0=00 R1=83 R2=A3 R3=01 R4=00 R5=49 R6=00 R7=00
+           R8=00 R9=00 RA=00 RB=00 RC=00 RD=00 RE=00 RF=00
+Memory changed: [A0]=48 [A1]=49 [A2]=21

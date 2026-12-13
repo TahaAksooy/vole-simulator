@@ -1,0 +1,21 @@
+; Berke — test 1: D/E ile dolaylı bellek erişimi, ASCII çıktı
+; 80'deki "HI!" metnini (00 ile biter) A0'a kopyalar, her harfi yazdırır.
+00: 2180 ; R1 <- 80        kaynak işaretçisi
+02: 22A0 ; R2 <- A0        hedef işaretçisi
+04: 2301 ; R3 <- 01        artış
+06: 2000 ; R0 <- 00        sonlandırıcı
+08: D401 ; R4 <- [R1]      dolaylı LOAD
+0A: B416 ; R4 == R0 ise 16'ya atla
+0C: E402 ; [R2] <- R4      dolaylı STORE
+0E: F402 ; R4'ü karakter olarak yazdır
+10: 5113 ; R1 <- R1 + 1
+12: 5223 ; R2 <- R2 + 1
+14: B008 ; döngü başına dön
+16: F200 ; R2'yi onaltılık yazdır (A3)
+18: 15A1 ; R5 <- [A1]      kopyanın 2. baytı
+1A: F501 ; R5'i işaretli onluk yazdır (73)
+1C: C000
+80: 48 ; H
+81: 49 ; I
+82: 21 ; !
+83: 00
