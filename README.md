@@ -30,7 +30,7 @@ BIL101 Bilgisayar Mühendisliğine Giriş dönem projesi: Brookshear Ek C makine
 
 - `memory.load_file(path) -> Memory`: dosyayı okur, belleğe yerleştirir. Hatalı satır varsa **tümünü** içeren `memory.LoadError` fırlatır (`e.errors = [(satır_no, mesaj), ...]`); program çalıştırılmaz. Dosya yoksa ya da metin değilse de çökmez.
 - `Memory`: `mem[adres]` okur, `mem[adres] = deger` yazar (adres ve değer 8 bite kırpılır). `mem.changed()` yüklemeden sonra değeri değişen hücreleri `[(adres, değer), ...]` olarak verir (FINAL STATE için).
-- `memory.execute_a(op, a, c, xy, mem, reg, output) -> str | None`: 1, 2, 3, D, E, F komutlarını yürütür, izleme metnini döndürür (`R1=05`, `[80]=0C`, `output 12`). `None` dönerse komut geçersizdir (örn. `F R04`) ve CPU `INVALID INSTRUCTION` ile durur. `memory.ROLE_A_OPCODES` bu işlem kodlarının kümesidir. `cpu.py`'de bağlantı:
+- `memory.execute_a(op, a, c, xy, mem, reg, output) -> str | None`: 1, 2, 3, D, E, F komutlarını yürütür, izleme metnini (etki sütunu) döndürür (`R1=05`, `[80]=0C`, `output: 12`). `None` dönerse komut geçersizdir (örn. `F R04`) ve CPU `INVALID INSTRUCTION` ile durur. `memory.ROLE_A_OPCODES` bu işlem kodlarının kümesidir. `cpu.py`'de bağlantı:
 
   ```python
   if op in memory.ROLE_A_OPCODES:
@@ -40,12 +40,15 @@ BIL101 Bilgisayar Mühendisliğine Giriş dönem projesi: Brookshear Ek C makine
           return ""
       return change
   ```
-- `F` biçimleri: X=0 `0C`, X=1 `-12`, X=2 `A` (görünmeyen karakter `\x0A`), X=3 `2.5` (`float8.to_float` ile).
+- `F` biçimleri: X=0 `0C`, X=1 `-12`, X=2 `A` (görünmeyen karakter `\x0A`), X=3 `2.5` (`float8.to_float` ile; −0 `0.0` yazılır).
+- Yükleme hataları videodaki biçimde: `LOAD ERRORS:` başlığı, `  Line N: <mesaj> '<açıklaması atılmış satır>'`, sonda `K error(s) found. Program not run.` Dosya açılamazsa satır numarası olmadan `  File not found: 'x.txt'`.
 
 ### vole.py (Rol A)
 
 - `vole.VoleCPU`, `cpu.CPU`'nun alt sınıfıdır: 1, 2, 3, D, E, F komutlarını `memory.execute_a`'ya yönlendirir, diğer işlem kodlarını `CPU.execute`'a bırakır. Bu yüzden `cpu.py`'nin Rol A komutlarını ayrıca bağlaması gerekmez (bağlarsa da sonuç aynıdır).
-- `VoleCPU(mem, start=XY)` oluşturur, `run()` çağırır; sonra `cpu.output`, `cpu.trace`, `cpu.reg`, `cpu.stop_message()` kullanılır.
+- `VoleCPU` ayrıca `float8.FloatOverflowError`'ı yakalayıp `FLOAT OVERFLOW` ile durdurur (cpu.py `OverflowError` yakalıyorsa da çalışsın diye).
+- `VoleCPU(mem, start=XY)` oluşturur, `run()` çağırır; sonra `cpu.output`, `cpu.trace`, `cpu.reg`, `cpu.step_count`, `cpu.stop_message()` kullanılır.
+- `TRACE:` başlığını ve `  STEP PC IR    INSTRUCTION            EFFECT` sütun başlığını vole.py basar; adım satırlarını `cpu.trace`'ten olduğu gibi yazar (biçim: `f"{adim:6d} {pc:02X} {ir:04X}  {komut:<23}{etki}"`, cpu.py üretir).
 
 ### float8.py (Rol C)
 
