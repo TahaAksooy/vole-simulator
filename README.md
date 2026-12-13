@@ -44,7 +44,8 @@ BIL101 Bilgisayar Mühendisliğine Giriş dönem projesi: Brookshear Ek C makine
 
 ### vole.py (Rol A)
 
-- `CPU(mem, start=XY)` oluşturur, `run()` çağırır; sonra `cpu.output`, `cpu.trace`, `cpu.reg`, `cpu.stop_message()` kullanılır.
+- `vole.VoleCPU`, `cpu.CPU`'nun alt sınıfıdır: 1, 2, 3, D, E, F komutlarını `memory.execute_a`'ya yönlendirir, diğer işlem kodlarını `CPU.execute`'a bırakır. Bu yüzden `cpu.py`'nin Rol A komutlarını ayrıca bağlaması gerekmez (bağlarsa da sonuç aynıdır).
+- `VoleCPU(mem, start=XY)` oluşturur, `run()` çağırır; sonra `cpu.output`, `cpu.trace`, `cpu.reg`, `cpu.stop_message()` kullanılır.
 
 ### float8.py (Rol C)
 
