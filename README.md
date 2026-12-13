@@ -42,6 +42,57 @@ Doldurulacak: bellek okuma/yazma fonksiyonlarının adları, değişen hücreler
 - `float8.to_float(byte) -> float`: yalnızca `F R03` (X=3) çıktısında değeri yazdırmak için.
 - `float8.decode(byte)` / `float8.encode(sign, exp, mant)` / `float8.to_bits(byte)`: alanları ayırma, paketleme ve izleme için `0 110 1010` biçimi.
 
+## Çıktı biçimi (videodan, birebir)
+
+Kaynak: `Vole_Expected_Output.mp4`. Üç örnek program ve videodaki çıktıları
+`tests/programs/sample*.txt` ve `tests/expected/sample*` dosyalarında.
+`python tests/run_tests.py` bunlarla karşılaştırır. Renk (ANSI) kullanmayın, düz metin.
+
+```
+OUTPUT:
+  12
+TRACE:
+  STEP PC IR    INSTRUCTION            EFFECT
+     1 00 2005  LOAD R0 <- 05          R0=05
+     2 02 2107  LOAD R1 <- 07          R1=07
+     3 04 5201  ADD R2 <- R0 + R1      R2=0C
+     4 06 3280  STORE [80] <- R2       [80]=0C
+     5 08 F201  OUT R2 as signed       output: 12
+     6 0A C000  HALT
+FINAL STATE:
+  HALT at PC=0A after 6 steps
+  R0=05 R1=07 R2=0C R3=00 R4=00 R5=00 R6=00 R7=00
+  R8=00 R9=00 RA=00 RB=00 RC=00 RD=00 RE=00 RF=00
+  Changed memory: [80]=0C
+```
+
+- **OUTPUT:** her F çıktısı ayrı satırda, 2 boşluk girintili. X=0 `5C`, X=1 `-10`, X=2 `H`, X=3 `1.5`.
+- **TRACE:** (yalnızca `--trace` ile) başlık satırı aynen yukarıdaki gibi. Adım satırı:
+  `f"{adim:6d} {pc:02X} {ir:04X}  {komut:<23}{etki}"`. Etkisi olmayan satırın (HALT) sonunda boşluk kalmaz.
+- **Ters çevirici (videoda görünenler):** `LOAD R0 <- 05` (2), `ADD R2 <- R0 + R1` (5),
+  `STORE [80] <- R2` (3), `OUT R2 as signed` (F, X=1), `HALT` (C).
+- **Etki:** yazmaç `R2=0C`, bellek `[80]=0C`, çıktı `output: 12`.
+- **FINAL STATE:** `<neden> at PC=XY after N steps` (HALT da bir adım sayılır), 8'erli iki satır yazmaç,
+  `Changed memory: [80]=0C` ya da `Changed memory: none`.
+- **Hatalı dosya:** program çalışmaz, çıktı şu:
+  ```
+  LOAD ERRORS:
+    Line 4: invalid hex value '04: 52G1'
+    Line 5: missing ':' in '06 3280'
+  2 error(s) found. Program not run.
+  ```
+  Satır numarası dosyadaki gerçek satırdır (yorum satırları da sayılır); tırnak içinde yorumu atılmış satır yazılır.
+
+**Videoda görünmeyen, ekip kararı (öneri, testler buna göre yazıldı):**
+- Birden çok değişen hücre: `Changed memory: [80]=6A [81]=E9` (artan adres, boşlukla).
+- Hiç F çıktısı yoksa `OUTPUT:` başlığı yine yazılır, altı boş kalır.
+- Diğer durmalar: `FLOAT OVERFLOW at PC=16 after 12 steps`, `INVALID INSTRUCTION at PC=XY after N steps`,
+  `STEP LIMIT REACHED at PC=XY after 1000 steps` (taşan/geçersiz komut da adım sayılır).
+- Videoda olmayan komutların ters çevirici yazımı: `LOAD R1 <- [80]` (1), `MOVE R2 <- R1` (4),
+  `ADDF R3 <- R1 + R2` (6), `OR`/`AND`/`XOR R1 <- R2 ... R3` (7, 8, 9), `ROR R1, 3` (A),
+  `JUMP 10 if R1=R0` / `JUMP 10` (B), `LOAD R1 <- [R2]` (D), `STORE [R2] <- R1` (E),
+  F'de `OUT R2 as hex` / `signed` / `char` / `float`.
+
 ## Çalışma kuralları
 
 1. Herkes kendi dosyasını yalnızca kendi hesabından commit'ler.
