@@ -14,7 +14,7 @@ Diğer modüllerle sözleşme (README > Arayüz kararları):
   * mem[adres]          -> hücrenin değeri (0..255)
   * mem[adres] = deger  -> hücreye yazar; adres ve değer 8 bite kırpılır
   * mem.changed()       -> [(adres, değer), ...] yüklemeden sonra değişen hücreler
-  * execute_a(op, a, c, xy, mem, reg) -> izleme metni ya da None (geçersiz)
+  * execute_a(op, a, c, xy, mem, reg, output) -> izleme metni ya da None
   * output_text(value, mode)          -> F komutunun yazdıracağı metin ya da None
 """
 
@@ -82,26 +82,34 @@ def parse_line(line):
     Dönüş:
       None                      -> boş ya da yalnızca açıklama satırı
       (adres, [bayt, ...])      -> geçerli kayıt (1 ya da 2 bayt)
-    Hatalı satırda ValueError fırlatır; mesajı hata listesine yazılır."""
+    Hatalı satırda ValueError fırlatır. Mesajın sonunda, açıklaması atılmış
+    satır tırnak içinde yazılır (videodaki biçim):
+      missing ':' in '06 3280'
+      invalid hex value '04: 52G1'
+    """
     code = line.split(";", 1)[0].strip()      # ';' sonrası açıklama
     if code == "":
         return None
 
     if ":" not in code:
-        raise ValueError("missing ':' (expected ADDRESS: VALUE)")
+        raise ValueError(f"missing ':' in '{code}'")
     addr_text, value_text = (part.strip() for part in code.split(":", 1))
 
-    if not _is_hex(addr_text) or len(addr_text) != 2:
-        raise ValueError(f"invalid address '{addr_text}' (expected 2 hex digits)")
+    if addr_text == "":
+        raise ValueError(f"missing address in '{code}'")
     if value_text == "":
-        raise ValueError("missing value")
-    if not _is_hex(value_text) or len(value_text) not in (2, 4):
-        raise ValueError(f"invalid value '{value_text}' (expected 2 or 4 hex digits)")
+        raise ValueError(f"missing value in '{code}'")
+    if not _is_hex(addr_text) or not _is_hex(value_text):
+        raise ValueError(f"invalid hex value '{code}'")
+    if len(addr_text) != 2:
+        raise ValueError(f"address must be 2 hex digits in '{code}'")
+    if len(value_text) not in (2, 4):
+        raise ValueError(f"value must be 2 or 4 hex digits in '{code}'")
 
     addr = int(addr_text, 16)
     if len(value_text) == 4:
         if addr == 0xFF:
-            raise ValueError("instruction at FF does not fit in memory")
+            raise ValueError(f"instruction at FF does not fit in memory in '{code}'")
         data = [int(value_text[:2], 16), int(value_text[2:], 16)]
     else:
         data = [int(value_text, 16)]
@@ -110,7 +118,8 @@ def parse_line(line):
 
 def parse_program(text):
     """Programın tamamını çözer. Hiç hata yoksa [(adres, bayt), ...] döner;
-    hata varsa TÜM hatalı satırları içeren LoadError fırlatır."""
+    hata varsa TÜM hatalı satırları içeren LoadError fırlatır.
+    Satır numarası dosyadaki gerçek satırdır (açıklama satırları da sayılır)."""
     errors = []
     cells = []
     owner = {}                                # adres -> onu dolduran satır
@@ -128,7 +137,8 @@ def parse_program(text):
         clash = [a for a in range(addr, addr + len(data)) if a in owner]
         if clash:
             a = clash[0]
-            errors.append((line_no, f"address {a:02X} already used on line {owner[a]}"))
+            code = line.split(";", 1)[0].strip()
+            errors.append((line_no, f"address {a:02X} already used on line {owner[a]} in '{code}'"))
             continue
         for offset, byte in enumerate(data):
             owner[addr + offset] = line_no
@@ -155,24 +165,30 @@ def load_file(path):
         with open(path, encoding="utf-8-sig") as f:   # BOM'lu dosyaları da oku
             text = f.read()
     except FileNotFoundError:
-        raise LoadError([(None, f"file not found: {path}")])
+        raise LoadError([(None, f"File not found: '{path}'")])
     except IsADirectoryError:
-        raise LoadError([(None, f"not a file: {path}")])
+        raise LoadError([(None, f"Not a file: '{path}'")])
     except UnicodeDecodeError:
-        raise LoadError([(None, f"not a text file: {path}")])
+        raise LoadError([(None, f"Not a text file: '{path}'")])
     except OSError as e:
-        raise LoadError([(None, f"cannot read {path}: {e.strerror}")])
+        raise LoadError([(None, f"Cannot read '{path}': {e.strerror}")])
     return load_text(text)
 
 
 def format_errors(errors):
-    """Hata listesini yazdırılacak satırlara çevirir."""
-    lines = []
+    """Hata listesini videodaki biçimde yazdırılacak satırlara çevirir:
+        LOAD ERRORS:
+          Line 4: invalid hex value '04: 52G1'
+          Line 5: missing ':' in '06 3280'
+        2 error(s) found. Program not run.
+    """
+    lines = ["LOAD ERRORS:"]
     for line_no, message in errors:
         if line_no is None:
-            lines.append(f"ERROR: {message}")
+            lines.append(f"  {message}")
         else:
-            lines.append(f"ERROR line {line_no}: {message}")
+            lines.append(f"  Line {line_no}: {message}")
+    lines.append(f"{len(errors)} error(s) found. Program not run.")
     return lines
 
 
@@ -240,7 +256,7 @@ def execute_a(op, a, c, xy, mem, reg, output=None):
             return None
         if output is not None:
             output.append(text)
-        return f"output {text}"
+        return f"output: {text}"
     return None
 
 
