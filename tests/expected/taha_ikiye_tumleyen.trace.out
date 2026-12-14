@@ -1,0 +1,32 @@
+OUTPUT:
+  -128
+  0
+  -2
+  FE
+  2
+TRACE:
+  STEP PC IR    INSTRUCTION            EFFECT
+     1 00 217F  LOAD R1 <- 7F          R1=7F
+     2 02 2201  LOAD R2 <- 01          R2=01
+     3 04 5312  ADD R3 <- R1 + R2      R3=80 OVERFLOW
+     4 06 F301  OUT R3 as signed       output: -128
+     5 08 2480  LOAD R4 <- 80          R4=80
+     6 0A 5544  ADD R5 <- R4 + R4      R5=00 OVERFLOW
+     7 0C F501  OUT R5 as signed       output: 0
+     8 0E 26FB  LOAD R6 <- FB          R6=FB
+     9 10 2703  LOAD R7 <- 03          R7=03
+    10 12 5867  ADD R8 <- R6 + R7      R8=FE
+    11 14 F801  OUT R8 as signed       output: -2
+    12 16 F800  OUT R8 as hex          output: FE
+    13 18 2AFF  LOAD RA <- FF          RA=FF
+    14 1A 998A  XOR R9 <- R8 ^ RA      R9=01
+    15 1C 5992  ADD R9 <- R9 + R2      R9=02
+    16 1E F901  OUT R9 as signed       output: 2
+    17 20 3380  STORE [80] <- R3       [80]=80
+    18 22 3881  STORE [81] <- R8       [81]=FE
+    19 24 C000  HALT
+FINAL STATE:
+  HALT at PC=24 after 19 steps
+  R0=00 R1=7F R2=01 R3=80 R4=80 R5=00 R6=FB R7=03
+  R8=FE R9=02 RA=FF RB=00 RC=00 RD=00 RE=00 RF=00
+  Changed memory: [80]=80 [81]=FE

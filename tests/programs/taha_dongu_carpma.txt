@@ -1,0 +1,17 @@
+; Taha — test 1: döngü ve atlamalar (B), tekrarlı toplama ile 6 x 7 = 42
+; R1 sayaç olarak 6'dan 0'a geriye sayar (her turda FF = -1 eklenir).
+; R1 == R0 (00) olunca B112 döngüden çıkar; B00A koşulsuz geri döner.
+; Beklenen: çıktı 42 ve 2A, R4=2A, [80]=2A, HALT at PC=18 after 34 steps
+00: 2106 ; R1 <- 06        sayaç
+02: 2207 ; R2 <- 07        her turda eklenen değer
+04: 23FF ; R3 <- FF        -1
+06: 2000 ; R0 <- 00        karşılaştırma değeri
+08: 2400 ; R4 <- 00        toplam
+0A: B112 ; R1 == R0 ise 12'ye atla (döngüden çık)
+0C: 5442 ; R4 <- R4 + R2
+0E: 5113 ; R1 <- R1 + R3   sayacı 1 azalt
+10: B00A ; döngü başına dön
+12: F401 ; R4'ü işaretli onluk yazdır (42)
+14: F400 ; R4'ü onaltılık yazdır (2A)
+16: 3480 ; [80] <- R4
+18: C000

@@ -33,5 +33,7 @@ python tests/run_tests.py
 | `berke_dolayli_kopyalama.txt` | Berke (A) | D/E ile dolaylı kopyalama döngüsü, ASCII çıktı, değişen hücreler |
 | `berke_cikti_modlari.txt` | Berke (A) | F'nin dört biçimi, negatif kayan nokta, 3 ile kendini değiştiren kod (HALT'a dönüşen komut) |
 | `float_edges.txt` | Efe (C) | Alttan taşma, eksi sıfır, normalleştirilmemiş girdi, FLOAT OVERFLOW |
+| `taha_dongu_carpma.txt` | Taha (B) | Döngü ve atlamalar: geriye sayan sayaç, koşullu ve koşulsuz JUMP, tekrarlı toplamayla 6 × 7 |
+| `taha_ikiye_tumleyen.txt` | Taha (B) | İkiye tümleyen: 7F + 01 ve 80 + 80 taşması (durmaz), negatif toplama, XOR ile negatif alma; `.trace.out` ile |
 
 Çıktı biçimi için ana README'deki "Çıktı biçimi" bölümüne bakın.

@@ -1,0 +1,24 @@
+; Taha — test 2: ikiye tümleyen toplama, taşma ve negatif sayılar
+; 7F + 01 = 80 (127 + 1 = -128) ve 80 + 80 = 00 (-128 + -128) taşar;
+; taşma izde bildirilir ama program durmaz. FB + 03 = FE (-5 + 3 = -2).
+; -(-2): FE XOR FF = 01, 01 + 1 = 02.
+; Beklenen: çıktı -128, 0, -2, FE, 2; [80]=80 [81]=FE; HALT at PC=24 after 19 steps
+00: 217F ; R1 <- 7F        127
+02: 2201 ; R2 <- 01
+04: 5312 ; R3 <- R1 + R2   80, taşma
+06: F301 ; R3'ü işaretli yazdır (-128)
+08: 2480 ; R4 <- 80        -128
+0A: 5544 ; R5 <- R4 + R4   00, taşma
+0C: F501 ; R5'i işaretli yazdır (0)
+0E: 26FB ; R6 <- FB        -5
+10: 2703 ; R7 <- 03
+12: 5867 ; R8 <- R6 + R7   FE (-2), taşma yok
+14: F801 ; R8'i işaretli yazdır (-2)
+16: F800 ; R8'i onaltılık yazdır (FE)
+18: 2AFF ; RA <- FF
+1A: 998A ; R9 <- R8 XOR RA  01 (bitleri ters çevir)
+1C: 5992 ; R9 <- R9 + R2    02 (= -R8)
+1E: F901 ; R9'u işaretli yazdır (2)
+20: 3380 ; [80] <- R3
+22: 3881 ; [81] <- R8
+24: C000
