@@ -45,9 +45,7 @@ BIL101 Bilgisayar Mühendisliğine Giriş dönem projesi: Brookshear Ek C makine
 
 ### vole.py (Rol A)
 
-- `vole.VoleCPU`, `cpu.CPU`'nun alt sınıfıdır: 1, 2, 3, D, E, F komutlarını `memory.execute_a`'ya yönlendirir, diğer işlem kodlarını `CPU.execute`'a bırakır. Bu yüzden `cpu.py`'nin Rol A komutlarını ayrıca bağlaması gerekmez (bağlarsa da sonuç aynıdır).
-- `VoleCPU` ayrıca `float8.FloatOverflowError`'ı yakalayıp `FLOAT OVERFLOW` ile durdurur (cpu.py `OverflowError` yakalıyorsa da çalışsın diye).
-- `VoleCPU(mem, start=XY)` oluşturur, `run()` çağırır; sonra `cpu.output`, `cpu.trace`, `cpu.reg`, `cpu.step_count`, `cpu.stop_message()` kullanılır.
+- `CPU(mem, start=XY)` oluşturur (1, 2, 3, D, E, F komutlarını cpu.py `memory.execute_a` ile çalıştırır), `run()` çağırır; sonra `cpu.output`, `cpu.trace`, `cpu.reg`, `cpu.step_count`, `cpu.stop_message()` kullanılır.
 - `TRACE:` başlığını ve `  STEP PC IR    INSTRUCTION            EFFECT` sütun başlığını vole.py basar; adım satırlarını `cpu.trace`'ten olduğu gibi yazar (biçim: `f"{adim:6d} {pc:02X} {ir:04X}  {komut:<23}{etki}"`, cpu.py üretir).
 
 ### float8.py (Rol C)
