@@ -8,6 +8,7 @@ Commit bağlantıları: `https://github.com/TahaAksooy/vole-simulator/commit/<ha
 |---|---|---|---|---|
 | 09.12.2026 | Taha (B) | Ekip toplantısı: projenin ne olduğu ve ne yapacağımız | 2 | — |
 | 09.12.2026 | Efe (C) | Ekip toplantısı: projenin ne olduğu, rollerin dağılımı (Rol C: kayan nokta ve test) | 2 | — |
+| 09.12.2026 | Berke (A) | Ekip toplantısı: projenin ne olduğu, rollerin dağılımı (Rol A: bellek ve yükleyici) | 2 | — |
 | 11.12.2026 | Taha (B) | Proje PDF'ini okuma; bölümleri yapay zekâ aracıyla anlama | 2 | — |
 | 12.12.2026 | Efe (C) | `float8.py`: çözme/kodlama, 6 işlem kodu toplaması (hizala, topla, normalleştir, kes), FLOAT OVERFLOW | 1,5 | [4f45133](https://github.com/TahaAksooy/vole-simulator/commit/4f4513326d719efa18dc75d49daddbef8ace3dd3) |
 | 12.12.2026 | Efe (C) | README'ye float8 arayüzü (cpu.py ve F R03 için) | ↑ | [05ac5df](https://github.com/TahaAksooy/vole-simulator/commit/05ac5dff2072e345d76f54dd93e61771a6016917) |
@@ -23,7 +24,17 @@ Commit bağlantıları: `https://github.com/TahaAksooy/vole-simulator/commit/<ha
 | 14.12.2026 | Efe (C) | Rapor: Rol C bölümü (`rapor/bolum_C_efe.md`) | ↑ | [04956f0](https://github.com/TahaAksooy/vole-simulator/commit/04956f072437f87f58ebacf5c9cd1d1064680fd5) |
 | 14.12.2026 | Taha (B) | `cpu.py` 2. kısım: ters çevirici, 4, 5, 7, 8, 9, A, ikiye tümleyen taşma, memory/float8 bağlantısı, videodaki izleme biçimi; CPU testleri | 3 | [5377c28](https://github.com/TahaAksooy/vole-simulator/commit/5377c28368ea33fa9a4fd8c625fcc7ea9caf8a43), [f7ff402](https://github.com/TahaAksooy/vole-simulator/commit/f7ff402ab514a07e73a60e4742849eb5767781fb) |
 | 14.12.2026 | Taha (B) | Test programları `taha_dongu_carpma.txt`, `taha_ikiye_tumleyen.txt`; README ekip kararları; rapor: Rol B bölümü | ↑ | [14e6231](https://github.com/TahaAksooy/vole-simulator/commit/14e623145688a678953d2ee29a7f7b7846176f5b), [e5771cf](https://github.com/TahaAksooy/vole-simulator/commit/e5771cfbad6c2054a50732c10551796b7b277257), [e11dc87](https://github.com/TahaAksooy/vole-simulator/commit/e11dc87ca5887903dc7dcf1004cfc8f51a4ee91a) |
+| 14.12.2026 | Berke (A) | `memory.py`: 256 hücreli bellek, dosya okuma, satır numaralı hata listesi; 1, 2, 3, D, E, F işlem kodları | 10 | [572679e](https://github.com/TahaAksooy/vole-simulator/commit/572679e23fa05e81230e24effa46e966364d9be8) |
+| 14.12.2026 | Berke (A) | `vole.py`: komut satırı (`--trace`, `--start`), OUTPUT / TRACE / FINAL STATE; CPU'ya geçici bağlantı (VoleCPU) | ↑ | [a4d4654](https://github.com/TahaAksooy/vole-simulator/commit/a4d4654ec8457e971441e24e0e43cccf475f52f0), [7adf690](https://github.com/TahaAksooy/vole-simulator/commit/7adf6909ecf5f8971014c5bb94cb51a41b0089a6) |
+| 14.12.2026 | Berke (A) | Test programları `berke_dolayli_kopyalama.txt`, `berke_cikti_modlari.txt`; `test_memory.py` birim testleri | ↑ | [c753d53](https://github.com/TahaAksooy/vole-simulator/commit/c753d53fedaeff893515fb1217b4b2ed80bf8c4b), [6cfeb21](https://github.com/TahaAksooy/vole-simulator/commit/6cfeb21adba73466d12e228af54e269558b4c85c) |
+| 14.12.2026 | Berke (A) | Çıktı ve yükleme hatalarının videodaki biçime uyarlanması | ↑ | [48778fb](https://github.com/TahaAksooy/vole-simulator/commit/48778fba2964e80f8db48f8d5bba29834b244f7b), [d1634b8](https://github.com/TahaAksooy/vole-simulator/commit/d1634b8cd01b6992d0247d0bca2fe69feb7823b8) |
+| 14.12.2026 | Berke (A) | README: `memory.py` ve `vole.py` arayüzü (Arayüz kararları); günlük rapor | ↑ | [7b8c910](https://github.com/TahaAksooy/vole-simulator/commit/7b8c91026225d8063118db3311d29048c1a8391c), [32b16dc](https://github.com/TahaAksooy/vole-simulator/commit/32b16dcea43ae346a5f41fcd8551a114cf099960) |
+| 15.12.2026 | Berke (A) | VoleCPU kaldırıldı (cpu.py Rol A komutlarını kendisi çağırıyor); 3.000 rastgele dosyayla çökme testi | 10 | [d37efd0](https://github.com/TahaAksooy/vole-simulator/commit/d37efd08e4e810bc5807c5ee8b510081b1ad15e0) |
+| 15.12.2026 | Berke (A) | Rapor: Rol A bölümü (`rapor/bolum_A_berke.md`) | ↑ | [32a44c1](https://github.com/TahaAksooy/vole-simulator/commit/32a44c1ecb4f15a7f0c724f58cf381fbd3ca6608) |
+| 15.12.2026 | Berke (A) | Katkı günlüğüne satırlarım ve 15 Aralık günlük raporu | ↑ | bu commit |
 
 **Efe toplam:** 4 gün (9, 12, 13, 14 Aralık), toplam 6 saat 15 dakika.
 
 **Taha toplam:** 5 gün (9, 11, 12, 13, 14 Aralık), toplam 12 saat.
+
+**Berke toplam:** 3 gün (9, 14, 15 Aralık), toplam 22 saat.
