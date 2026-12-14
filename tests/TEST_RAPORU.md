@@ -19,7 +19,9 @@ Sonuçlar: GEÇTİ, KALDI (farklı satırlar gösterilir), ÇÖKTÜ (Python hata
 
 ## Sonuç
 
-**13 testin 13'ü geçti** (3 birim testi dosyası, 7 program, 3 tanesi ayrıca `--trace` ile).
+**16 testin 16'sı geçti** (3 birim testi dosyası, 9 program, 4 tanesi ayrıca `--trace` ile).
+
+Ekip toplam **6 test programı** yazdı (kişi başı 2); videodaki 3 örnek program da testlere dahil.
 
 ## Program testleri
 
@@ -32,8 +34,8 @@ Sonuçlar: GEÇTİ, KALDI (farklı satırlar gösterilir), ÇÖKTÜ (Python hata
 | `berke_cikti_modlari.txt` | Berke (A) | F'nin dört biçimi | Negatif kayan nokta, kendini değiştiren kod (C0 yazılan komut HALT olur) | — | GEÇTİ |
 | `float_basic.txt` | Efe (C) | 6 işlem kodu: kayan nokta toplama | Kesme (2½ + ⅛ = 2½), zıt işaret, sonucu sıfır olan toplama | ✓ | GEÇTİ |
 | `float_edges.txt` | Efe (C) | Kayan nokta sınırları | Alttan taşma (→ 0), eksi sıfır, normalleştirilmemiş girdi, sınırda toplama (7.5 + 0), FLOAT OVERFLOW ile durma | ✓ | GEÇTİ |
-| *(bekleniyor)* | Taha (B) | Döngüler ve atlamalar | | | — |
-| *(bekleniyor)* | Taha (B) | İkiye tümleyen, ADD taşması | | | — |
+| `taha_dongu_carpma.txt` | Taha (B) | Döngü ve atlamalar: tekrarlı toplamayla 6 × 7 = 42 | Geriye sayan sayaç (FF = −1 ekleyerek), koşullu çıkış ve koşulsuz geri dönüş | — | GEÇTİ |
+| `taha_ikiye_tumleyen.txt` | Taha (B) | İkiye tümleyen toplama ve negatif sayılar | 7F + 01 = 80 ve 80 + 80 = 00 taşması (izde OVERFLOW, program durmaz), FB + 03 = FE, XOR ile negatif alma | ✓ | GEÇTİ |
 
 Videodaki üç örnek programın beklenen çıktıları videodan harfi harfine alındı.
 
@@ -48,9 +50,10 @@ Videodaki üç örnek programın beklenen çıktıları videodan harfi harfine a
 ## Beklenen çıktıları nasıl doğruladık
 
 - **Video örnekleri:** ekrandan birebir aktarıldı; izleme satırlarındaki sütun hizaları piksel ölçümüyle kontrol edildi.
-- **Efe'nin programları:** her sonuç önce elle hesaplandı (programların başında yazıyor), sonra ekibin
-  kodundan bağımsız yazılmış bir referans simülatörle tekrar üretildi. Referans simülatör videodaki üç
-  çıktıyı da birebir üretiyor.
+- **Her programın beklenen sonucu** önce elle hesaplandı ve programın başına yazıldı.
+- **Bağımsız kontrol:** ekibin kodundan ayrı yazılmış bir referans simülatör, `tests/expected/` altındaki
+  13 dosyanın hepsini birebir üretiyor (videodaki üç çıktı dahil). Yani beklenen çıktılar yalnızca
+  bizim kodumuzla değil, ikinci bir hesapla da doğrulandı.
 - **float8 toplaması:** `test_float8.py`, her çifti Python'un kesirli sayılarıyla (`Fraction`) tam
   hesaplayıp kitaptaki kurala göre kesen ayrı bir yöntemle karşılaştırıyor. Hiç fark çıkmadı.
 - Yapay zekâ (Claude) test senaryolarını oluşturmada ve beklenen çıktıları doğrulamada kullanıldı (DIR formunda beyan).
@@ -59,8 +62,9 @@ Videodaki üç örnek programın beklenen çıktıları videodan harfi harfine a
 
 Ana README'deki "Videoda görünmeyen, ekip kararı" bölümünde: birden çok değişen hücrenin yazımı,
 F çıktısı olmayan programda boş `OUTPUT:`, durma mesajları, ters çevirici yazımları
-(`ADDF`, `OR R1 <- R2 | R3` vb.) ve ADD taşmasının izde `R3=80 OVERFLOW` olarak yazılması.
+(`ADDF`, `OR R1 <- R2 | R3` vb.), ADD taşmasının izde `R3=80 OVERFLOW` olarak yazılması ve
+JUMP'ın etkisi (`PC=XY` ya da `no jump`).
 
 ## Açık işler
 
-- [ ] Taha'nın 2 test programı (döngü/atlama, ikiye tümleyen) ve beklenen çıktıları
+Yok. Teslimden önce `python tests/run_tests.py` son kez çalıştırılıp sonuç buraya yazılacak.
