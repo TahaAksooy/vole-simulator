@@ -111,9 +111,11 @@ FINAL STATE:
 - Diğer durmalar: `FLOAT OVERFLOW at PC=16 after 12 steps`, `INVALID INSTRUCTION at PC=XY after N steps`,
   `STEP LIMIT REACHED at PC=XY after 1000 steps` (taşan/geçersiz komut da adım sayılır).
 - Videoda olmayan komutların ters çevirici yazımı: `LOAD R1 <- [80]` (1), `MOVE R2 <- R1` (4),
-  `ADDF R3 <- R1 + R2` (6), `OR`/`AND`/`XOR R1 <- R2 ... R3` (7, 8, 9), `ROR R1, 3` (A),
+  `ADDF R3 <- R1 + R2` (6), `OR R1 <- R2 | R3`, `AND R1 <- R2 & R3`, `XOR R1 <- R2 ^ R3` (7, 8, 9), `ROR R1, 3` (A),
   `JUMP 10 if R1=R0` / `JUMP 10` (B), `LOAD R1 <- [R2]` (D), `STORE [R2] <- R1` (E),
   F'de `OUT R2 as hex` / `signed` / `char` / `float`.
+- ADD (5) taşması etki sütununda bildirilir, program durmaz: `R3=80 OVERFLOW`.
+- B'de atlama olmazsa etki `no jump`, olursa `PC=XY`; geçersiz komutun ters çevirisi `INVALID`.
 
 ## Çalışma kuralları
 
