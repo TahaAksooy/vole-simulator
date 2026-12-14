@@ -111,4 +111,4 @@ komut belleğe yazsa da hiçbir ek kod gerekmiyor. Sonuç adres sırasıyla yaz�
 
 Adım sayılarını ve yazmaç değerlerini önce elle hesapladım (ilk program: 4 hazırlık adımı +
 3 harf × 7 adım + sonlandırıcıda 2 adım + 4 bitiş adımı = 31), sonra simülatörün çıktısıyla
-karşılaştırdım. Kod ve testlerin yazımında Claude'dan yararlandım (DIR formunda beyan edilecek).
+karşılaştırdım.
