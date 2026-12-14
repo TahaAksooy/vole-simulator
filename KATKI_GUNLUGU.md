@@ -7,6 +7,7 @@ Commit bağlantıları: `https://github.com/TahaAksooy/vole-simulator/commit/<ha
 | Tarih | Üye | Yapılan iş | Süre (saat) | Commit |
 |---|---|---|---|---|
 | 09.12.2026 | Taha (B) | Ekip toplantısı: projenin ne olduğu ve ne yapacağımız | 2 | — |
+| 09.12.2026 | Efe (C) | Ekip toplantısı: projenin ne olduğu, rollerin dağılımı (Rol C: kayan nokta ve test) | 2 | — |
 | 11.12.2026 | Taha (B) | Proje PDF'ini okuma; bölümleri yapay zekâ aracıyla anlama | 2 | — |
 | 12.12.2026 | Efe (C) | `float8.py`: çözme/kodlama, 6 işlem kodu toplaması (hizala, topla, normalleştir, kes), FLOAT OVERFLOW | 1,5 | [4f45133](https://github.com/TahaAksooy/vole-simulator/commit/4f4513326d719efa18dc75d49daddbef8ace3dd3) |
 | 12.12.2026 | Efe (C) | README'ye float8 arayüzü (cpu.py ve F R03 için) | ↑ | [05ac5df](https://github.com/TahaAksooy/vole-simulator/commit/05ac5dff2072e345d76f54dd93e61771a6016917) |
@@ -23,6 +24,6 @@ Commit bağlantıları: `https://github.com/TahaAksooy/vole-simulator/commit/<ha
 | 14.12.2026 | Taha (B) | `cpu.py` 2. kısım: ters çevirici, 4, 5, 7, 8, 9, A, ikiye tümleyen taşma, memory/float8 bağlantısı, videodaki izleme biçimi; CPU testleri | 3 | [5377c28](https://github.com/TahaAksooy/vole-simulator/commit/5377c28368ea33fa9a4fd8c625fcc7ea9caf8a43), [f7ff402](https://github.com/TahaAksooy/vole-simulator/commit/f7ff402ab514a07e73a60e4742849eb5767781fb) |
 | 14.12.2026 | Taha (B) | Test programları `taha_dongu_carpma.txt`, `taha_ikiye_tumleyen.txt`; README ekip kararları; rapor: Rol B bölümü | ↑ | [14e6231](https://github.com/TahaAksooy/vole-simulator/commit/14e623145688a678953d2ee29a7f7b7846176f5b), [e5771cf](https://github.com/TahaAksooy/vole-simulator/commit/e5771cfbad6c2054a50732c10551796b7b277257), [e11dc87](https://github.com/TahaAksooy/vole-simulator/commit/e11dc87ca5887903dc7dcf1004cfc8f51a4ee91a) |
 
-**Efe toplam:** 3 gün (12, 13, 14 Aralık), toplam 4 saat 15 dakika.
+**Efe toplam:** 4 gün (9, 12, 13, 14 Aralık), toplam 6 saat 15 dakika.
 
 **Taha toplam:** 5 gün (9, 11, 12, 13, 14 Aralık), toplam 12 saat.
