@@ -1,0 +1,44 @@
+OUTPUT:
+  H
+  I
+  !
+  A3
+  73
+TRACE:
+  STEP PC IR    INSTRUCTION            EFFECT
+     1 00 2180  LOAD R1 <- 80          R1=80
+     2 02 22A0  LOAD R2 <- A0          R2=A0
+     3 04 2301  LOAD R3 <- 01          R3=01
+     4 06 2000  LOAD R0 <- 00          R0=00
+     5 08 D401  LOAD R4 <- [R1]        R4=48
+     6 0A B416  JUMP 16 if R4=R0       no jump
+     7 0C E402  STORE [R2] <- R4       [A0]=48
+     8 0E F402  OUT R4 as char         output: H
+     9 10 5113  ADD R1 <- R1 + R3      R1=81
+    10 12 5223  ADD R2 <- R2 + R3      R2=A1
+    11 14 B008  JUMP 08                PC=08
+    12 08 D401  LOAD R4 <- [R1]        R4=49
+    13 0A B416  JUMP 16 if R4=R0       no jump
+    14 0C E402  STORE [R2] <- R4       [A1]=49
+    15 0E F402  OUT R4 as char         output: I
+    16 10 5113  ADD R1 <- R1 + R3      R1=82
+    17 12 5223  ADD R2 <- R2 + R3      R2=A2
+    18 14 B008  JUMP 08                PC=08
+    19 08 D401  LOAD R4 <- [R1]        R4=21
+    20 0A B416  JUMP 16 if R4=R0       no jump
+    21 0C E402  STORE [R2] <- R4       [A2]=21
+    22 0E F402  OUT R4 as char         output: !
+    23 10 5113  ADD R1 <- R1 + R3      R1=83
+    24 12 5223  ADD R2 <- R2 + R3      R2=A3
+    25 14 B008  JUMP 08                PC=08
+    26 08 D401  LOAD R4 <- [R1]        R4=00
+    27 0A B416  JUMP 16 if R4=R0       PC=16
+    28 16 F200  OUT R2 as hex          output: A3
+    29 18 15A1  LOAD R5 <- [A1]        R5=49
+    30 1A F501  OUT R5 as signed       output: 73
+    31 1C C000  HALT
+FINAL STATE:
+  HALT at PC=1C after 31 steps
+  R0=00 R1=83 R2=A3 R3=01 R4=00 R5=49 R6=00 R7=00
+  R8=00 R9=00 RA=00 RB=00 RC=00 RD=00 RE=00 RF=00
+  Changed memory: [A0]=48 [A1]=49 [A2]=21
