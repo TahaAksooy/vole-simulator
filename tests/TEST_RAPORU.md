@@ -1,6 +1,6 @@
 # Test Raporu
 
-Hazırlayan: Efe Can Ertürk (Rol C) · Son çalıştırma: 14 Aralık 2026
+Hazırlayan: Efe Can Ertürk (Rol C) · Son çalıştırma: 16 Aralık 2026
 
 ## Nasıl çalıştırılır
 
@@ -19,7 +19,7 @@ Sonuçlar: GEÇTİ, KALDI (farklı satırlar gösterilir), ÇÖKTÜ (Python hata
 
 ## Sonuç
 
-**16 testin 16'sı geçti** (3 birim testi dosyası, 9 program, 4 tanesi ayrıca `--trace` ile).
+**18 testin 18'i geçti** (3 birim testi dosyası, 9 program, 6 tanesi ayrıca `--trace` ile).
 
 Ekip toplam **6 test programı** yazdı (kişi başı 2); videodaki 3 örnek program da testlere dahil.
 
@@ -30,8 +30,8 @@ Ekip toplam **6 test programı** yazdı (kişi başı 2); videodaki 3 örnek pro
 | `sample1_add.txt` | Ders | Tam sayı toplama, STORE, işaretli çıktı | — | ✓ | GEÇTİ |
 | `sample2_output.txt` | Ders | Kayan nokta toplama, F'nin dört modu | Negatif onluk (F6 → -10) | — | GEÇTİ |
 | `sample3_errors.txt` | Ders | Hatalı dosyanın yüklenmemesi | Geçersiz onaltılık, eksik `:` | — | GEÇTİ |
-| `berke_dolayli_kopyalama.txt` | Berke (A) | D/E ile dolaylı kopyalama döngüsü, ASCII çıktı | Sonlandırıcıda atlama, çok sayıda değişen hücre | — | GEÇTİ |
-| `berke_cikti_modlari.txt` | Berke (A) | F'nin dört biçimi | Negatif kayan nokta, kendini değiştiren kod (C0 yazılan komut HALT olur) | — | GEÇTİ |
+| `berke_dolayli_kopyalama.txt` | Berke (A) | D/E ile dolaylı kopyalama döngüsü, ASCII çıktı | Sonlandırıcıda atlama, çok sayıda değişen hücre | ✓ | GEÇTİ |
+| `berke_cikti_modlari.txt` | Berke (A) | F'nin dört biçimi | Negatif kayan nokta, kendini değiştiren kod (C0 yazılan komut HALT olur) | ✓ | GEÇTİ |
 | `float_basic.txt` | Efe (C) | 6 işlem kodu: kayan nokta toplama | Kesme (2½ + ⅛ = 2½), zıt işaret, sonucu sıfır olan toplama | ✓ | GEÇTİ |
 | `float_edges.txt` | Efe (C) | Kayan nokta sınırları | Alttan taşma (→ 0), eksi sıfır, normalleştirilmemiş girdi, sınırda toplama (7.5 + 0), FLOAT OVERFLOW ile durma | ✓ | GEÇTİ |
 | `taha_dongu_carpma.txt` | Taha (B) | Döngü ve atlamalar: tekrarlı toplamayla 6 × 7 = 42 | Geriye sayan sayaç (FF = −1 ekleyerek), koşullu çıkış ve koşulsuz geri dönüş | — | GEÇTİ |
@@ -52,7 +52,7 @@ Videodaki üç örnek programın beklenen çıktıları videodan harfi harfine a
 - **Video örnekleri:** ekrandan birebir aktarıldı; izleme satırlarındaki sütun hizaları piksel ölçümüyle kontrol edildi.
 - **Her programın beklenen sonucu** önce elle hesaplandı ve programın başına yazıldı.
 - **Bağımsız kontrol:** ekibin kodundan ayrı yazılmış bir referans simülatör, `tests/expected/` altındaki
-  13 dosyanın hepsini birebir üretiyor (videodaki üç çıktı dahil). Yani beklenen çıktılar yalnızca
+  15 dosyanın hepsini birebir üretiyor (videodaki üç çıktı dahil). Yani beklenen çıktılar yalnızca
   bizim kodumuzla değil, ikinci bir hesapla da doğrulandı.
 - **float8 toplaması:** `test_float8.py`, her çifti Python'un kesirli sayılarıyla (`Fraction`) tam
   hesaplayıp kitaptaki kurala göre kesen ayrı bir yöntemle karşılaştırıyor. Hiç fark çıkmadı.
