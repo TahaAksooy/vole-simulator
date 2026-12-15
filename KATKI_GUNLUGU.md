@@ -34,9 +34,10 @@ Commit bağlantıları: `https://github.com/TahaAksooy/vole-simulator/commit/<ha
 | 15.12.2026 | Berke (A) | VoleCPU kaldırıldı (cpu.py Rol A komutlarını kendisi çağırıyor); 3.000 rastgele dosyayla çökme testi | 10 | [d37efd0](https://github.com/TahaAksooy/vole-simulator/commit/d37efd08e4e810bc5807c5ee8b510081b1ad15e0) |
 | 15.12.2026 | Berke (A) | Rapor: Rol A bölümü (`rapor/bolum_A_berke.md`) | ↑ | [32a44c1](https://github.com/TahaAksooy/vole-simulator/commit/32a44c1ecb4f15a7f0c724f58cf381fbd3ca6608) |
 | 15.12.2026 | Berke (A) | Katkı günlüğüne satırlarım ve 15 Aralık günlük raporu | ↑ | bu commit |
+| 15.12.2026 | Taha (B) | Sistemi test etme; simülatörün mantığını kavrama (sözlü kontrol ve kâğıt üzerinde izleme hazırlığı) | 2 | — |
 
 **Efe toplam:** 4 gün (9, 12, 13, 14 Aralık), toplam 6 saat 15 dakika.
 
-**Taha toplam:** 5 gün (9, 11, 12, 13, 14 Aralık), toplam 12 saat.
+**Taha toplam:** 6 gün (9, 11, 12, 13, 14, 15 Aralık), toplam 13 saat.
 
 **Berke toplam:** 5 gün (9, 12, 13, 14, 15 Aralık), toplam 28 saat.
