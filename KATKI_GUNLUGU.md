@@ -35,9 +35,11 @@ Commit bağlantıları: `https://github.com/TahaAksooy/vole-simulator/commit/<ha
 | 15.12.2026 | Berke (A) | Rapor: Rol A bölümü (`rapor/bolum_A_berke.md`) | ↑ | [32a44c1](https://github.com/TahaAksooy/vole-simulator/commit/32a44c1ecb4f15a7f0c724f58cf381fbd3ca6608) |
 | 15.12.2026 | Berke (A) | Katkı günlüğüne satırlarım ve 15 Aralık günlük raporu | ↑ | bu commit |
 | 15.12.2026 | Taha (B) | Sistemi test etme; simülatörün mantığını kavrama (sözlü kontrol ve kâğıt üzerinde izleme hazırlığı) | 1 | — |
+| 16.12.2026 | Taha (B) | Ekip videosu çekimi | 1 | — |
+| 16.12.2026 | Taha (B) | Üç rapor bölümünün tek raporda birleştirilmesi (`rapor/RAPOR.md` ve PDF) | ↑ | [fd8e37b](https://github.com/TahaAksooy/vole-simulator/commit/fd8e37bb33567736ec4485938081878711c54ab6), [f91fbb3](https://github.com/TahaAksooy/vole-simulator/commit/f91fbb35aa323cdfe058347f10c6237bf7ac92cf) |
 
 **Efe toplam:** 4 gün (9, 12, 13, 14 Aralık), toplam 6 saat 15 dakika.
 
-**Taha toplam:** 6 gün (9, 11, 12, 13, 14, 15 Aralık), toplam 13 saat.
+**Taha toplam:** 7 gün (9, 11, 12, 13, 14, 15, 16 Aralık), toplam 14 saat.
 
 **Berke toplam:** 5 gün (9, 12, 13, 14, 15 Aralık), toplam 13 saat 30 dakika.
