@@ -30,9 +30,9 @@ Roller projenin başında seçildi ve değişmedi.
 
 | Rol | Üye | Dosyalar | İşlem kodları | Test programları |
 |---|---|---|---|---|
-| A · Bellek ve yükleyici | Berke Çoban | `memory.py`, `vole.py`, `test_memory.py` | 1, 2, 3, D, E, F | `berke_dolayli_kopyalama`, `berke_cikti_modlari` |
-| B · CPU çekirdeği | Taha Aksoy | `cpu.py`, `test_cpu.py` | 4, 5, 7, 8, 9, A, B, C, geçersiz kod, adım sınırı | `taha_dongu_carpma`, `taha_ikiye_tumleyen` |
-| C · Kayan nokta ve test | Efe Can Ertürk | `float8.py`, `run_tests.py`, `test_float8.py` | 6 | `float_basic`, `float_edges` |
+| A · Bellek ve yükleyici | Berke Çoban | `memory.py`<br>`vole.py`<br>`test_memory.py` | 1, 2, 3, D, E, F | `berke_dolayli_kopyalama`<br>`berke_cikti_modlari` |
+| B · CPU çekirdeği | Taha Aksoy | `cpu.py`<br>`test_cpu.py` | 4, 5, 7, 8, 9, A, B, C, geçersiz kod, adım sınırı | `taha_dongu_carpma`<br>`taha_ikiye_tumleyen` |
+| C · Kayan nokta ve test | Efe Can Ertürk | `float8.py`<br>`run_tests.py`<br>`test_float8.py` | 6 | `float_basic`<br>`float_edges` |
 
 Ayrıca Taha ortak GitHub deposunu ve README'yi açtı; Berke `memory.py`/`vole.py` arayüzünü README'ye
 yazdı; Efe videodan kesin çıktı biçimini çıkarıp README'ye ekledi ve test raporunu hazırladı.
